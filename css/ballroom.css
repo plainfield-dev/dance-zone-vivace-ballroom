@@ -1,0 +1,414 @@
+/* ==========================================================================
+   Ballroom Edition — Dance zone VIVACE
+   Style C をベースに、ラテン／ボールルームの世界観を前面に出す上書きレイヤー。
+   Noir（黒ワイン）× Ivory × Champagne Gold × 差し色は深紅ひとつだけ。
+   ========================================================================== */
+
+:root {
+  --font-en: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --crimson: #a3213c;
+}
+
+body {
+  background-color: var(--bg-white);
+  letter-spacing: 0.04em;
+  line-height: 2;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-jp);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Photo grading: warm, a little cinematic ---------- */
+main img:not(.flower-cut):not(.brand-mark):not(.footer-mark),
+.gallery-item img,
+.act-photo img {
+  filter: saturate(0.82) contrast(1.06) sepia(0.1);
+}
+
+/* ---------- Dark surfaces: spotlight on the floor ---------- */
+.mist {
+  --surface-ink: #f6f0e7;
+  --surface-ink-soft: #e6dccd;
+  --surface-line: rgba(201, 169, 106, 0.32);
+  --surface-card: rgba(246, 240, 231, 0.06);
+  --ink-primary: #f6f0e7;
+  --ink-secondary: #e6dccd;
+  --ink-muted: #cdbfae;
+  --paper: #1d1016;
+  --paper-a: rgba(246, 240, 231, 0.06);
+  --accent-flower: #e3cfa0;
+  --accent-leaf: #e3cfa0;
+  --accent-flower-soft: rgba(246, 240, 231, 0.06);
+  color: #f6f0e7;
+  background-color: var(--noir);
+  background-image:
+    radial-gradient(46% 62% at 78% -6%, rgba(227, 207, 160, 0.34), transparent 70%),
+    radial-gradient(70% 40% at 50% 112%, rgba(163, 33, 60, 0.30), transparent 70%),
+    linear-gradient(180deg, #170b10 0%, #0f080b 100%);
+  background-size: auto;
+}
+
+.mist::before {
+  opacity: 0.05;
+  mix-blend-mode: screen;
+}
+
+.hero::after {
+  background:
+    linear-gradient(180deg, transparent 72%, rgba(201, 169, 106, 0.10) 100%),
+    radial-gradient(34% 60% at 72% 40%, rgba(227, 207, 160, 0.16), transparent 72%);
+}
+
+/* The mortex dark bands (CTA / footer / drawer): deep wine */
+.mortex {
+  background-color: var(--wine);
+  background-image:
+    radial-gradient(60% 70% at 50% -10%, rgba(227, 207, 160, 0.26), transparent 68%),
+    radial-gradient(50% 50% at 90% 110%, rgba(163, 33, 60, 0.38), transparent 65%),
+    linear-gradient(160deg, #2a0f17 0%, #170a0f 100%);
+  background-size: auto;
+}
+
+/* Ivory paper bands */
+.mortex-light {
+  background-color: #efe4d6;
+  background-image:
+    radial-gradient(60% 50% at 82% 0%, rgba(255, 255, 255, 0.7), transparent 70%),
+    linear-gradient(180deg, #f1e7da, #eadfcf);
+  background-size: auto;
+}
+
+.mortex-light::before {
+  opacity: 0.1;
+}
+
+/* ---------- Headings ---------- */
+.section-en {
+  font-family: var(--font-en);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: none;
+  font-size: clamp(2rem, 1.2rem + 3.4vw, 3.8rem);
+  background: none;
+  -webkit-text-fill-color: var(--crimson);
+  color: var(--crimson);
+  animation: none;
+}
+
+.mist .section-en,
+.mortex .section-en {
+  background: none;
+  -webkit-text-fill-color: var(--gold-light);
+  color: var(--gold-light);
+}
+
+.section-title {
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.section-title::after {
+  height: 1px;
+  background: var(--gold);
+}
+
+.is-visible .section-title::after,
+.section-title.is-visible::after {
+  width: 96px;
+}
+
+.mist .section-title,
+.mortex .section-title,
+.mist .section-lead {
+  color: #f6f0e7;
+}
+
+/* ---------- Header ---------- */
+.site-header.is-scrolled,
+.site-header--solid {
+  background: rgba(18, 10, 13, 0.92);
+  box-shadow: 0 1px 0 rgba(201, 169, 106, 0.35);
+  color: #f6f0e7;
+}
+
+.site-header,
+.site-header .brand-sub,
+.site-header .brand-name {
+  color: #f6f0e7;
+}
+
+.site-header--overlay:not(.is-scrolled) {
+  color: #f6f0e7;
+}
+
+.scroll-progress {
+  height: 2px;
+  background: var(--gold);
+}
+
+/* ---------- Buttons: sharp, tailored ---------- */
+.btn {
+  border-radius: 0;
+  letter-spacing: 0.12em;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn::after {
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+}
+
+.btn-primary,
+.btn-flower {
+  background: var(--crimson);
+  color: #fff;
+  box-shadow: 0 0 0 1px var(--gold) inset;
+}
+
+.btn-primary:hover,
+.btn-flower:hover {
+  background: #7f1830;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--oxblood);
+  border: 1px solid var(--oxblood);
+}
+
+.mist .btn-ghost,
+.mortex .btn-ghost {
+  color: var(--gold-light);
+  border-color: var(--gold);
+  background: transparent;
+}
+
+/* LINE: brand green kept, dark text for 4.5:1+ */
+.btn-line {
+  background: #06c755;
+  color: #06210f;
+  box-shadow: 0 0 0 1px rgba(227, 207, 160, 0.7) inset;
+}
+
+.btn-line:hover {
+  background: #2bd873;
+}
+
+.btn-ig {
+  background: transparent;
+  border-radius: 0;
+}
+
+/* ---------- Tags / pills ---------- */
+.tag,
+.price-tag,
+.routine-tag,
+.voice-source-tag {
+  border-radius: 0;
+}
+
+/* ---------- Hero ---------- */
+.hero-eyebrow {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--gold);
+  border-radius: 0;
+  padding: 4px 0;
+  color: var(--gold-light);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.hero-title {
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #f6f0e7;
+}
+
+.hero-title::after {
+  height: 1px;
+  width: 120px;
+  background: var(--gold);
+}
+
+.hero-title .accent {
+  color: var(--gold-light);
+}
+
+.hero-lead,
+.hero-note {
+  color: #e6dccd;
+}
+
+.hero-script {
+  position: absolute;
+  z-index: 0;
+  right: 3vw;
+  bottom: 1%;
+  font-family: var(--font-en);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(3rem, 11vw, 15rem);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  color: rgba(227, 207, 160, 0.09);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-tel,
+.hero-tel-label {
+  color: #f6f0e7;
+}
+
+.hero-facts span {
+  border-color: rgba(201, 169, 106, 0.4);
+  background: transparent;
+  color: #e6dccd;
+  border-radius: 0;
+}
+
+.hero-photo-main {
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 0 8px rgba(18, 10, 13, 0.9), 0 0 0 9px rgba(201, 169, 106, 0.6), 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.hero-photo-main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 70% at 70% 20%, transparent 40%, rgba(18, 10, 13, 0.55) 100%),
+    linear-gradient(180deg, transparent 55%, rgba(94, 19, 34, 0.4) 100%);
+}
+
+.hero-photo-sub,
+.hero-badge-core {
+  display: none;
+}
+
+.hero-badge {
+  color: var(--gold-light);
+}
+
+.hero-badge circle {
+  stroke: var(--gold);
+  fill: rgba(18, 10, 13, 0.72);
+}
+
+.hero-badge text {
+  fill: var(--gold-light);
+}
+
+/* ---------- Photos: sharp, framed in gold hairline ---------- */
+.act-photo,
+.become-img,
+.reason-img,
+.instructor-photo,
+.gallery-item,
+.card,
+.price-card,
+.voice-card,
+.become-card,
+.map-card,
+.faq-item {
+  border-radius: 0;
+}
+
+.act-photo,
+.become-img,
+.reason-img,
+.instructor-photo {
+  outline: 1px solid rgba(201, 169, 106, 0.55);
+  outline-offset: 8px;
+}
+
+.act-photo img,
+.become-img img,
+.reason-img img,
+.instructor-photo img,
+.gallery-item img {
+  border-radius: 0;
+}
+
+.mist .act-photo,
+.mist .become-img {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.card,
+.price-card,
+.voice-card,
+.become-card,
+.map-card,
+.faq-item {
+  background: var(--paper);
+  border: 1px solid rgba(201, 169, 106, 0.55);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Cards on dark bands */
+.mist .card,
+.mist .voice-card,
+.mist .price-card,
+.mist .map-card,
+.mist .faq-item {
+  background: rgba(246, 240, 231, 0.05);
+  color: #f6f0e7;
+  box-shadow: none;
+}
+
+.act-no,
+.step-no {
+  border-radius: 0;
+}
+
+/* ---------- Falling motifs a little quieter ---------- */
+.petals {
+  opacity: 0.55;
+}
+
+/* ---------- Hangers (dress / tux / shoes) ---------- */
+.hangers {
+  opacity: 0.9;
+}
+
+/* ---------- Footer / opening ---------- */
+.opening-curtain {
+  background: #0f080b;
+}
+
+
+.site-header .brand-sub,
+.site-header--overlay:not(.is-scrolled) .brand-sub {
+  color: #d9ccb8;
+}
+
+.hero-badge circle {
+  fill: rgba(18, 10, 13, 0.86);
+}
+
+.trial strong,
+.trial .trial-price strong {
+  color: var(--gold-light);
+}
+
+.mist .voices-stars,
+.mist .voice-stars {
+  color: var(--gold-light);
+}
+
+.cal-mark--event {
+  color: #fff;
+}

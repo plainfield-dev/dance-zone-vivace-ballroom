@@ -1,0 +1,38 @@
+# Dance zone VIVACE — ホームページ別案（スタイルC派生「Ballroom（ラテン／ボールルーム全面版）」）
+
+使い捨ての試作サイトです（Studio AKASHI）。既存の実用版・コンセプト版、および本番ドメイン `dancezonevivace.com` とは完全に独立しています。
+
+- 公開URL（GitHub Pages）: https://plainfield-dev.github.io/dance-zone-vivace-ballroom/
+- 世界観: 白基調の明るい背景 × スタイルB由来の温かみある自然モチーフ（ボタニカルグリーン・ローズピンク・シャンパンゴールド）× 丸ゴシック（Zen Maru Gothic）× 角丸の柔らかなデザイン。
+- 設計の水準: [studio-akashi-samples/food](https://github.com/plainfield-dev/studio-akashi-samples/tree/main/food) と同じ CSS 4層（tokens / base / components / pages）
+
+## 構成
+
+```text
+index.html    ホーム（コンセプト・こんなふうになれる3ステップ・みんなの声・スタジオの心地よさ・コラージュギャラリー・先生紹介）
+lesson.html   レッスンと料金・ご新規様割・スケジュール・月間カレンダー・ルーティーン・体験の流れ・よくあるご質問
+events.html   イベント情報
+access.html   アクセス・道順マップ・ご予約
+css/          tokens.css → base.css → components.css → pages.css
+js/main.js    ドロワー・スクロール演出・音符＆花びら・パララックス・カウントアップ
+assets/svg/   自作SVG（葉と花・スプライト・道順マップ）
+assets/images スタジオ実写素材
+```
+
+## 事実情報の出典
+
+文面・料金・スケジュール・イベント・アクセスは既存サイト・公式情報・2026-12-07確認のGoogle口コミおよびGoogleマップ徒歩経路をもとに整理しています。
+
+`noindex` を設定しています。
+
+## 第2弾の更新
+- 回る円形文字バッジ（DANCE・JOY・VIVACE）をヒーローに追加（中央は実写の花写真）
+- LINEへのボタンは LINE 公式の緑 `#06C755` ＋白文字に統一
+- オープニング演出を実用版と同じ流れ（暗幕→ロゴ→TEMPO 120 BPM→上へ開く／タップでスキップ）に変更
+- Vマークはすべて実ロゴ原画（`assets/images/vivace_logo_original.png`）由来の画像に差し替え。`vivace-mark-*.png` / `vivace-logo-*.png` は原画のトリミング・縮小・白黒反転のみ
+
+## Ballroom 版の変更点
+- スタイルC（mature）のコピーから派生。元リポジトリは変更していません。
+- Noir（黒ワイン）× Ivory × シャンパンゴールド、差し色は深紅のみ。ヒーローはスポットライトとアーチ窓、ドレス／タキシード／シューズのモチーフを深い色味に。
+- 見出しは明朝（Shippori Mincho）＋Cormorant イタリック、角丸は直線的に、写真はウォームなグレーディングとゴールドの細枠。
+- 文面・口コミ・料金・日曜定休・Instagram導線・BGM／ボタン音・ロゴは変更なし。上書きは `css/ballroom.css` に集約。
